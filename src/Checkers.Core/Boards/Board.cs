@@ -21,8 +21,7 @@ public sealed class Board : IBoard
 
     public int Size { get; }
 
-    public bool IsInside(Cell cell) =>
-        cell.Row >= 0 && cell.Row < Size && cell.Col >= 0 && cell.Col < Size;
+    public bool IsInside(Cell cell) => cell.IsValid(Size);
 
     public Piece? GetPiece(Cell cell)
     {
@@ -39,7 +38,9 @@ public sealed class Board : IBoard
     public IBoard Clone()
     {
         var copy = new Piece?[Size, Size];
-        Array.Copy(_cells, copy, _cells.Length);
+        for (var r = 0; r < Size; r++)
+            for (var c = 0; c < Size; c++)
+                copy[r, c] = _cells[r, c]?.Clone();
         return new Board(Size, copy);
     }
 
