@@ -7,6 +7,8 @@ namespace Checkers.Core.Games;
 public interface IGame
 {
     GameType Type { get; }
+    GameState State { get; }
+
     GameStatus Status { get; }
     Player CurrentPlayer { get; }
     IBoard Board { get; }

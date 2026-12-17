@@ -4,5 +4,5 @@ public sealed class CheckerGameFactory : IGameFactory
 {
     public GameType Type => GameType.Checkers;
     public string DisplayName => "Russian checkers";
-    public IGame Create() => new CheckerGame();
+    public IGame Create() => new CheckersGame();
 }
